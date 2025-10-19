@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Let it Play – English version </title>
+  <style>
+  :root {
+    --purple-bg: #f4e6ff;      /* soft lavender background */
+    --card-bg: #fbf7ff;        /* very pale lilac for cards */
+    --accent: #b388eb;         /* pastel purple accent */
+    --text: #4b2e83;           /* rich violet text */
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: var(--purple-bg);
+    color: var(--text);
+  }
+
+  header {
+    text-align: center;
+    padding: 28px 16px;
+    background: rgba(243, 233, 255, 0.7);
+    border-bottom: 1px solid rgba(179, 136, 235, 0.3);
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: var(--accent);
+    letter-spacing: 0.4px;
+  }
+
+  header p {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    color: #5a3d9a;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 34px auto;
+    padding: 28px;
+    background: linear-gradient(180deg, rgba(252, 247, 255, 0.96), rgba(245, 240, 255, 0.95));
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(120, 80, 170, 0.08);
+  }
+
+  h2 {
+    color: #9b59b6;
+    margin-top: 0;
+  }
+
+  p {
+    line-height: 1.6;
+    font-size: 1.05rem;
+    color: #4b2e83;
+  }
+
+  .code-card {
+    position: relative;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(170, 140, 210, 0.15);
+    overflow: auto;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.95rem;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(179, 136, 235, 0.2);
+  }
+  .copy-btn:active {
+    transform: translateY(1px);
+  }
+
+  pre { margin: 0; white-space: pre; }
+  code { display: block; padding-right: 18px; }
+
+  footer {
+    margin-top: 28px;
+    padding: 16px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #5a3d9a;
+    border-top: 1px solid rgba(179, 136, 235, 0.3);
+    background: rgba(243, 233, 255, 0.6);
+    border-radius: 0 0 12px 12px;
+  }
+
+  .note {
+    font-size: 0.9rem;
+    color: #5a3d9a;
+    margin-top: 8px;
+  }
+
+  /* responsive */
+  @media (max-width: 600px) {
+    main { margin: 20px; padding: 18px; }
+    header h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🎶 JISOO's Spotify on Play 🎶 </h1>
+    <p> Blog created by JIKARMA VERIFICATION, made for JISOO stans to stream.</p>
+  </header>
+
+  <main>
+    <h2> Introduction: </h2>
+    <p>
+      The code allows Spotify to play your favorite artist (JISOO) on a loop and automatically click “next track” every 33–53–70 seconds (with a bit of randomness).
+      30 seconds is the minimum time a song needs to be played before Spotify counts it as a “play.”
+      I’ve attached below three versions — 30 seconds, 50 seconds, and 70 seconds (the longer versions are slightly safer to use).
+      Each code block includes <strong>Copy</strong> button so you can easily copy and paste it into the Console.
+      
+    </p>
+
+    <h2>💟 Code — version 1.0 (skips songs after 33 seconds)</h2>
+    <div class="code-card" aria-label="code-card-1">
+      <button class="copy-btn" aria-label="Copy code 1" onclick="copyCode(this)">Copy</button>
+      <pre><code>
+function getRandomInt(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min) + min);
+}
+
+function doSomething() {
+    var button = document.querySelector('[aria-label=\"Next\"]');
+    button.click();
+}
+
+(function loop() {
+    var rand = getRandomInt(33000, 37000);
+    console.log(rand);
+    setTimeout(function() {
+        doSomething();
+        loop();
+    }, rand);
+}());</code></pre>
+    </div>
+
+    <h2>💟 Code — version 2.0 (skips songs after 53 seconds)</h2>
+    <div class="code-card" aria-label="code-card-1">
+      <button class="copy-btn" aria-label="Copy code 1" onclick="copyCode(this)">Copy</button>
+      <pre><code>
+function getRandomInt(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min) + min);
+}
+
+function doSomething() {
+    var button = document.querySelector('[aria-label=\"Next\"]');
+    button.click();
+}
+
+(function loop() {
+    var rand = getRandomInt(53000, 57000);
+    console.log(rand);
+    setTimeout(function() {
+        doSomething();
+        loop();
+    }, rand);
+}());</code></pre>
+    </div>
+
+    <h2>💟 Code — version 3.0 (skips songs after 70 seconds)</h2>
+    <div class="code-card" aria-label="code-card-2">
+      <button class="copy-btn" aria-label="Copy code 2" onclick="copyCode(this)">Copy</button>
+      <pre><code>
+function getRandomInt(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min) + min);
+}
+
+function doSomething() {
+    var button = document.querySelector('[aria-label=\"Next\"]');
+    button.click();
+}
+
+(function loop() {
+    var rand = getRandomInt(70000, 75000);
+    console.log(rand);
+    setTimeout(function() {
+        doSomething();
+        loop();
+    }, rand);
+}());</code></pre>
+    </div>
+
+    <p class="note"> Recommendation: open DevTools (F12) or "ctrl/command + shift/option + J" → open Console → paste the chosen code and enter. </p>
+  </main>
+
+  <footer>
+    <div>💫 Let's work hard for our love JISOO 💫.</div>
+    <div style="margin-top:8px; font-size:0.9rem; color:#6a2b44;">
+    
+    </div>
+  </footer>
+
+  <script>
+    // Copy-to-clipboard function used by each copy button.
+    function copyCode(button) {
+      try {
+        // tìm thẻ <pre><code> ngay sau nút
+        let container = button.parentElement;
+        let codeEl = container.querySelector('pre code');
+        if (!codeEl) return;
+        let text = codeEl.innerText;
+
+        navigator.clipboard.writeText(text).then(function() {
+          const original = button.innerText;
+          button.innerText = "Copied!";
+          setTimeout(function() { button.innerText = original; }, 1800);
+        }, function(err) {
+          // fallback: chọn text và execCommand (cũ)
+          let range = document.createRange();
+          range.selectNodeContents(codeEl);
+          let sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          try {
+            document.execCommand('copy');
+            const original = button.innerText;
+            button.innerText = "Copied!";
+            setTimeout(function() { button.innerText = original; }, 1800);
+            sel.removeAllRanges();
+          } catch (e) {
+            alert('Automatic copying isn’t possible. Please copy it manually.');
+          }
+        });
+      } catch(e) {
+        alert('Error when copying:' + e.message);
+      }
+    }
+  </script>
+</body>
+</html>
